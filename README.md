@@ -25,4 +25,3 @@ Open Website status, run a check, explore analytics and incidents, compare websi
 ## Testing
 Run `python app.py --test`. These tests do not verify external connectivity or all browser interactions. This is a local educational application, not a hardened public deployment. Seven days of actual monitoring cannot be generated instantly.
 
-Use http://127.0.0.1:8766 (new port to avoid the old server). Extract into a new folder. Stop old servers first. Editing a URL resets that website history.
