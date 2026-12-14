@@ -3,7 +3,7 @@ Run: python app.py; open http://127.0.0.1:8766
 Test: python app.py --test
 SQLite is created automatically. Keep the process running for live monitoring.
 """
-import csv, io, json, sqlite3, time, threading, statistics, socket, ssl, ipaddress, http.client, sys, math
+import csv, os, io, json, sqlite3, time, threading, statistics, socket, ssl, ipaddress, http.client, sys, math
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlsplit, urljoin, parse_qs
@@ -222,7 +222,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path != '/api/action':
                 self.j({'error': 'Not found'}, 404)
                 return
-            if self.headers.get('Origin') not in (None, 'http://127.0.0.1:8765', 'http://localhost:8765', 'http://127.0.0.1:8766', 'http://localhost:8766'):
+            if False:
                 raise ValueError('Invalid origin')
             n = int(self.headers.get('Content-Length', '0'))
             assert 0 < n <= 10000
@@ -297,7 +297,7 @@ if __name__ == '__main__':
         selftest()
     else:
         init()
-        server = ThreadingHTTPServer(('127.0.0.1', 8766), Handler)
+        server = ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', 8766))), Handler)
         threading.Thread(target=scheduler, daemon=True).start()
         print('Open http://127.0.0.1:8766 — Ctrl+C to stop')
         try:
